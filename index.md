@@ -1,6 +1,6 @@
 # DietGauge: Sodium & Sat Fat — Privacy Policy
 
-**Last updated:** 2026-12-03  
+**Last updated:** 2026-12-15  
 **Official live policy:** [https://ornexgen.github.io/dietgauge-privacy/](https://ornexgen.github.io/dietgauge-privacy/)  
 **Contact:** organizer.next.generation@gmail.com  
 **Application ID:** `com.ornexgen.dietgauge`  
@@ -10,9 +10,9 @@ This privacy policy explains how the Android application **DietGauge: Sodium & S
 ## Summary
 
 - **100% On-Device Data Storage:** The app operates without developer servers or user accounts. All food logs, companion vitals, fluid intake logs, medication checklist records, custom recipes, daily journal notes, and nutritional targets are stored exclusively on your device in private local databases.
-- **100% Ad-Free & Tracker-Free:** The app contains zero advertisements, no developer-operated analytics SDKs, and zero advertising identifiers (no Google Advertising ID / AAID). Google ML Kit (used strictly on-device for barcode, OCR, and food classification) may transmit diagnostic and API performance metrics to Google in accordance with Google Play Services disclosures.
+- **100% Ad-Free & Tracker-Free:** The app contains zero advertisements, no developer-operated analytics SDKs, and zero advertising identifiers (no Google Advertising ID / AAID). Bundled ONNX Runtime models run strictly offline with zero telemetry; Google ML Kit (used on-device for barcode scanning and fallback OCR/image labeling) may transmit standard diagnostic and API performance metrics to Google in accordance with Google Play Services disclosures.
 - **On-Device Offline Catalog & Public Nutrient Queries:** Instant offline food searches, dining-out estimates (`3,100+` read-only estimates), starter recipe templates (`2,250+` read-only templates), and quick nutrient lookups use a bundled, read-only local food catalog (`15,100+` foods across USDA Foundation, SR Legacy, FNDDS, Health Canada CNF, UK CoFID, French ANSES Ciqual 2025, and curated EU regional staples across 7 languages) stored strictly on your device with zero network requests. Live online food searches and barcode lookups query public and open food databases (USDA FoodData Central and Open Food Facts) without transmitting user accounts, names, or personal identifiers.
-- **Privacy-Preserving Camera & On-Device ML Vision:** Camera access and optional photo gallery selection are used strictly on-device for barcode scanning, on-device food recognition image classification, and photographing packaged food nutrition facts labels (OCR text recognition). All image analysis, candidate labeling, and text extraction occur 100% locally on your device via Google ML Kit; no photos, images, or visual embeddings are ever uploaded, stored on developer servers, or transmitted across the internet.
+- **Privacy-Preserving Camera & On-Device ML Vision:** Camera access and optional photo gallery selection are used strictly on-device for barcode scanning, on-device food recognition image classification, and photographing packaged food nutrition facts or ingredients labels (OCR text recognition). All image analysis, candidate labeling, and text extraction occur 100% locally on your device via bundled ONNX Runtime models (TinyCLIP / PaddleOCR) and/or Google ML Kit; no photos, images, or visual embeddings are ever uploaded, stored on developer servers, or transmitted across the internet.
 - **Privacy-Preserving Voice Input & Dictation:** Optional voice food search and daily note dictation utilize your device's platform speech recognition with explicit in-app user consent. DietGauge never captures, accesses, streams, or records audio on remote servers; only the resulting transcribed text string is returned directly to the active input field.
 - **Health Connect Limited Use Compliance:** Optional Android Health Connect synchronization operates strictly on-device between your local health apps. Health data is never sold, never transferred to third parties or developer servers, never used for advertising, and never used to train artificial intelligence (AI) or machine learning (ML) models.
 - **Local-Only Reminders:** Scheduled meal, morning vitals, and caregiver export reminders are generated 100% on-device by the Android operating system. No cloud push servers, push tokens, or remote messaging services are used.
@@ -28,7 +28,7 @@ DietGauge stores your health and dietary information strictly on your local devi
 - **Companion Vitals:** Blood pressure records (systolic, diastolic, pulse rate, measurement arm) and morning dry weight logs.
 - **Fluid Intake Records:** Fluid intake entries, drink types, volume amounts (ml or fl oz), and logging timestamps.
 - **Medication Checklist Records:** Morning and evening medication-taken timestamps and adherence status (stored strictly on-device for patient routine tracking).
-- **Templates & Notes:** User-created combo meal templates, custom food recipes, appointment-prep questions, and daily dietary context notes.
+- **Templates, Product Verdicts & Notes:** User-created combo meal templates, custom food recipes, packaged product quality verdicts, appointment-prep questions, and daily dietary context notes.
 - **Nutritional Targets & Preferences:** Selected cardiovascular target thresholds, display units, app language, and theme choices.
 - **Disclaimer Acknowledgement:** The accepted disclaimer version and timestamp.
 - **Bundled Offline Food Catalog:** A read-only local SQLite reference database (`food_catalog.db`) extracted from the app's bundled public USDA Foundation, SR Legacy, and FNDDS, Health Canada CNF, UK CoFID, French ANSES Ciqual 2025, and curated EU regional datasets (`15,100+` foods, multilingual aliases, `3,100+` dining-out estimates, and `2,250+` starter recipe templates across 7 languages) so common food, dining-out, recipe template, and quick nutrient lookups work 100% offline.
@@ -41,12 +41,12 @@ We have no access to this data, operate no cloud databases to receive it, and ne
 
 The application declares and requests only permissions strictly necessary to provide its core features. DietGauge does not request background location, contacts, phone state, or external storage permissions.
 
-### 1. Camera, Food Recognition & Nutrition Facts OCR (`android.permission.CAMERA`)
-- **Purpose:** Used for scanning packaged food barcodes to look up nutritional values, capturing or selecting photos to recognize food items via on-device machine learning classification, and capturing photos of physical nutrition facts labels on food packaging for automated on-device text recognition.
+### 1. Camera, Food Recognition & Label OCR (`android.permission.CAMERA`)
+- **Purpose:** Used for scanning packaged food barcodes to look up nutritional values, capturing or selecting photos to recognize food items via on-device machine learning classification, and capturing photos of physical nutrition facts or ingredients labels on food packaging for automated on-device text recognition.
 - **Barcode Network Lookup:** Barcode image recognition occurs entirely on-device to decode the product digits. The resulting numeric code is then queried against public online databases (USDA FoodData Central / Open Food Facts) as disclosed under *Network Access* below; camera images or video feeds are never transmitted.
-- **On-Device Food Recognition:** When taking a photo of a meal or selecting a photo from your gallery in 'Food' scanner mode, image classification is performed entirely on your device using local Google ML Kit machine learning models. The camera strictly classifies food candidate item names (e.g., 'Banana', 'Broccoli') without estimating calories or nutrients from raw pixels. The identified item label is then queried against public food databases only if you choose to search and log it. Captured photos are processed in temporary memory and immediately discarded—no photos are ever uploaded or transmitted.
-- **On-Device Optical Character Recognition (OCR):** When snapping a nutrition label photo or choosing an existing image from your photo library, text recognition is performed entirely on your device using local Google ML Kit machine vision (the OCR machine vision model is downloaded automatically by Google Play services). Unlike barcode lookups, nutrition label text recognition and nutrient parsing occur entirely on-device with zero network requests.
-- **Zero Remote Transmission & Ephemeral Processing:** Captured food photos and label images are processed strictly on-device in temporary local cache to extract item candidate labels or nutrient numbers, and are immediately discarded. No photos, image frames, or visual embeddings are ever sent to developer servers or third parties.
+- **On-Device Food Recognition:** When taking a photo of a meal or selecting a photo from your gallery in 'Food' scanner mode, image classification is performed entirely on your device using bundled local ONNX Runtime models (TinyCLIP) with Google ML Kit as an on-device fallback. The camera strictly classifies food candidate item names (e.g., 'Banana', 'Broccoli') without estimating calories or nutrients from raw pixels. The identified item label is then queried against public food databases only if you choose to search and log it. Captured photos are processed in temporary memory and immediately discarded—no photos are ever uploaded or transmitted.
+- **On-Device Optical Character Recognition (OCR):** When snapping a nutrition facts or ingredients label photo (or choosing an existing image from your photo library), text recognition is performed entirely on your device using local ONNX Runtime (PaddleOCR) and/or Google ML Kit machine vision (where used, the ML Kit OCR model may be downloaded automatically by Google Play services). Unlike barcode lookups, label text recognition, ingredient quality checks, and nutrient parsing occur entirely on-device with zero network requests.
+- **Zero Remote Transmission & Ephemeral Processing:** Captured food photos and label images are processed strictly on-device in temporary local cache to extract item candidate labels, ingredients text, or nutrient numbers, and are immediately discarded. No photos, image frames, or visual embeddings are ever sent to developer servers or third parties.
 - **Photo Selection (Zero Extra Permissions):** When selecting an image from your photo library, the app utilizes the native Android Photo Picker, granting temporary access only to the single photo you choose without requesting broad storage or media permissions.
 - **Optional:** Camera and photo access are strictly optional and requested only when using the barcode scanner, food recognition, or nutrition label OCR feature. If declined, all other app features—including manual food logging, the bundled offline food catalog, and USDA text search—remain fully functional.
 
@@ -102,7 +102,7 @@ When you look up nutritional data:
 ## Voice Input & Speech Dictation
 
 When you choose to use optional voice search or daily note dictation:
-- **System Intent Delegation:** DietGauge invokes Android's native system speech recognition intent (`RecognizerIntent.ACTION_RECOGNIZE_SPEECH`). Voice input uses your device's speech recognition service, which may send audio to its provider (for example Google) under that provider's privacy policy. DietGauge itself does not record or store audio.
+- **System Intent Delegation:** DietGauge invokes Android's native system speech recognition intent (`RecognizerIntent.ACTION_RECOGNIZE_SPEECH`), passing only your selected app language locale tag for recognition accuracy. Voice input uses your device's speech recognition service, which may send audio to its provider (for example Google) under that provider's privacy policy. DietGauge itself does not record or store audio.
 - **Explicit In-App Consent & Disclosure:** Enabling voice input requires explicit user consent via an in-app privacy disclosure dialog before any speech recognition feature is activated.
 - **Zero Audio Capture, Streaming, or Storage:** DietGauge never receives, streams, intercepts, or stores raw audio data or recordings on remote servers. We operate zero voice-processing servers; DietGauge receives solely the final transcribed text string returned by the platform recognizer to the active input field.
 - **Strictly Opt-In:** Voice input shortcuts are disabled by default and can be enabled or disabled at any time in **Settings > Appearance & Display > Voice input & dictation**.
@@ -111,7 +111,7 @@ When you choose to use optional voice search or daily note dictation:
 
 ## Backup & Data Portability (100% Offline)
 
-DietGauge allows you to export your complete health and nutrition history—including food intake logs, companion vitals, fluid intake, medication checklist adherence, custom recipes, daily notes, appointment-prep questions, and customizable settings—into a portable JSON (`.json`), compressed GZip (`.json.gz`), or optional AES-256-GCM password-encrypted (`.dgenc.json`) backup file and restore it on another device or after reinstalling. When password encryption is chosen, key derivation (`PBKDF2-HMAC-SHA256`) and encryption run strictly on your device; DietGauge never stores, transmits, or can recover your backup password. Backup files are saved directly to device storage or shared solely through user-directed actions via your device's system share sheet (such as saving to local storage, Google Drive, or sending via message/email). We operate no developer servers, accounts, or cloud databases; your backup files are never transmitted to us or any third party.
+DietGauge allows you to export your complete health and nutrition history—including food intake logs, companion vitals, fluid intake, medication checklist adherence, custom recipes, packaged product verdicts, daily notes, appointment-prep questions, and customizable settings—into a portable JSON (`.json`), compressed GZip (`.json.gz`), or optional AES-256-GCM password-encrypted (`.dgenc.json`) backup file and restore it on another device or after reinstalling. When password encryption is chosen, key derivation (`PBKDF2-HMAC-SHA256`) and encryption run strictly on your device; DietGauge never stores, transmits, or can recover your backup password. Backup files are saved directly to device storage or shared solely through user-directed actions via your device's system share sheet (such as saving to local storage, Google Drive, or sending via message/email). We operate no developer servers, accounts, or cloud databases; your backup files are never transmitted to us or any third party.
 
 ---
 
@@ -172,8 +172,8 @@ If you have questions, feedback, or concerns regarding this privacy policy or Di
 - **Website & Privacy Policy:** [https://ornexgen.github.io/dietgauge-privacy/](https://ornexgen.github.io/dietgauge-privacy/)
 
 <!-- PRIVACY_SYNC_WATERMARK
-LAST_SYNCED_COMMIT: b0d3330ec1d8db268925aa19540c229ca705b1eb
-LAST_SYNCED_DATE: 2026-12-03
-LAST_SYNCED_ITEM: [MAINT-46]
+LAST_SYNCED_COMMIT: fd563ca0bf243fbf457dddf763151a5cad74b2bb
+LAST_SYNCED_DATE: 2026-12-15
+LAST_SYNCED_ITEM: [FEAT-99]
 LIVE_GHPAGES_SYNCED_DATE: 2026-11-16
 -->
